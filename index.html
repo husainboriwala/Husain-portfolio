@@ -1,0 +1,181 @@
+<!--
+Hussain's Portfolio Template (single-file HTML + CSS)
+Instructions:
+1) Save this file as `index.html` and open in a browser to preview.
+2) To deploy on GitHub Pages: create a repo, upload this file to the repo root, then enable Pages from "Settings > Pages" and set branch to main -> / (root).
+3) To deploy on Netlify: drag-and-drop `index.html` to Netlify Sites (free) or connect your GitHub repo.
+4) Replace placeholder texts, project links, and images with your own.
+5) If you want, I can customize the content (replace projects, add GitHub badges, or prepare README).
+-->
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hussain Boriwala — Portfolio</title>
+  <meta name="description" content="Hussain Boriwala — B.Tech CS student. Full-stack developer, designer and problem-solver.">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#60a5fa; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px; font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071025 0%, #071227 60%);color:#e6eef8}
+    .container{max-width:var(--maxw);margin:28px auto;padding:22px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7dd3fc);display:flex;align-items:center;justify-content:center;color:#052034;font-weight:700}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:22px;box-shadow:0 6px 20px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.04)}
+    .intro h1{font-size:28px;margin:0 0 8px}
+    .intro p{color:var(--muted);margin:0 0 16px}
+    .cta{display:flex;gap:12px}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:700}
+    .btn-primary{background:var(--accent);color:#03203a}
+    .btn-ghost{background:transparent;color:var(--accent);border:1px solid rgba(96,165,250,0.16)}
+
+    .profile{display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+    .photo{width:120px;height:120px;border-radius:16px;background:linear-gradient(180deg,#e8f6ff, #cdeaff);display:flex;align-items:center;justify-content:center;color:#052034;font-weight:800;font-size:28px}
+    .links{display:flex;gap:8px}
+    .chip{padding:8px 10px;border-radius:999px;background:var(--glass);color:var(--muted);font-weight:700}
+
+    /* Projects grid */
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:20px}
+    .proj{padding:16px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+    .proj h3{margin:0 0 8px}
+    .proj p{margin:0;color:var(--muted);font-size:14px}
+    .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+    .tag{background:rgba(255,255,255,0.02);padding:6px 8px;border-radius:8px;color:var(--muted);font-weight:700;font-size:12px}
+
+    /* Skills */
+    .skills{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .skill{padding:8px 10px;border-radius:8px;background:rgba(255,255,255,0.02);font-weight:700;color:var(--muted)}
+
+    /* Contact */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{grid-column:1 / -1;min-height:100px}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr}
+      .projects{grid-template-columns:repeat(2,1fr)}
+      .container{margin:18px}
+    }
+    @media (max-width:560px){
+      .projects{grid-template-columns:1fr}
+      nav a{display:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">HB</div>
+        <div>
+          <div style="font-weight:800">Hussain Boriwala</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:4px">B.Tech Computer Science • Full‑Stack Developer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card intro">
+        <h1>Hi — I'm Hussain. I build web apps that solve real problems.</h1>
+        <p>I’m a B.Tech Computer Science student who loves building full‑stack projects, clean UI and learning new tech. Below are a few projects and ways to contact me.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#contact">Hire Me</a>
+          <a class="btn btn-ghost" href="#projects">See Projects</a>
+        </div>
+
+        <div id="projects" style="margin-top:20px">
+          <h2 style="margin:8px 0">Featured Projects</h2>
+          <div class="projects">
+            <div class="proj card">
+              <h3>Student Portal</h3>
+              <p>Full‑stack student portal with authentication, note uploads and admin panel.</p>
+              <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">MongoDB</span>
+              </div>
+            </div>
+            <div class="proj card">
+              <h3>Event Booking App</h3>
+              <p>Responsive booking app with payments and calendar integration.</p>
+              <div class="tags">
+                <span class="tag">HTML/CSS</span>
+                <span class="tag">Express</span>
+                <span class="tag">Stripe</span>
+              </div>
+            </div>
+            <div class="proj card">
+              <h3>Portfolio Template</h3>
+              <p>Lightweight, deployable portfolio template (this site!).</p>
+              <div class="tags">
+                <span class="tag">Vanilla JS</span>
+                <span class="tag">Netlify</span>
+                <span class="tag">GitHub Pages</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="card profile">
+        <div class="photo">HB</div>
+        <div style="font-weight:800">Hussain Boriwala</div>
+        <div style="color:var(--muted);font-size:14px">Full‑Stack Developer • UI Enthusiast</div>
+        <div class="links">
+          <a class="chip" href="#">GitHub</a>
+          <a class="chip" href="#">LinkedIn</a>
+          <a class="chip" href="#">Fiverr</a>
+        </div>
+
+        <div style="width:100%;text-align:left;margin-top:12px">
+          <div style="font-weight:800;margin-bottom:6px">Skills</div>
+          <div class="skills">
+            <div class="skill">HTML</div>
+            <div class="skill">CSS</div>
+            <div class="skill">JavaScript</div>
+            <div class="skill">React</div>
+            <div class="skill">Node.js</div>
+            <div class="skill">MongoDB</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="skills" class="card" style="margin-top:20px">
+      <h2 style="margin:0 0 8px">More Skills & Tools</h2>
+      <p style="margin:0;color:var(--muted)">Experience with Git, REST APIs, Responsive Design, Figma for UI and basic DevOps (deploy on Netlify/GitHub Pages).</p>
+    </section>
+
+    <section id="contact" class="card" style="margin-top:20px">
+      <h2 style="margin:0 0 8px">Contact / Hire Me</h2>
+      <p style="margin:0 0 12px;color:var(--muted)">Fill this form or email me at <strong>your.email@example.com</strong> (replace with your email).</p>
+      <form onsubmit="event.preventDefault(); alert('Replace this alert with a real form handler or mailto link.');">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Email" required>
+        <textarea placeholder="Message"></textarea>
+        <button class="btn btn-primary" style="grid-column:1 / -1;justify-self:start;padding:10px 16px">Send Message</button>
+      </form>
+    </section>
+
+    <footer>
+      Built by Hussain • Want changes? I can customize your portfolio (projects, images, links).
+    </footer>
+  </div>
+</body>
+</html>
